@@ -1,4 +1,10 @@
-export type SadhanaCategory = "All" | "Foundation" | "Bhairava Path" | "Kali Upasana";
+export type SadhanaCategory =
+  | "All"
+  | "Foundation"
+  | "Bhairava Path"
+  | "Kali Upasana"
+  | "Dasha Mahavidya"
+  | "Shiva, Vishnu & Hanuman";
 
 export interface RitualStep {
   id: string;

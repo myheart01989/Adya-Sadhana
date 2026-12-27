@@ -164,11 +164,11 @@ async function callGeminiTranslate(
   langMeta: { name: string; nativeName: string; scriptNote: string },
   payloadItems: Array<{ i: number; text: string }>
 ): Promise<Array<{ i: number; t: string }>> {
-  const systemInstruction = `You are a master spiritual translator for a Kali Mata & Bhairava sadhana guidance website called "Adya Sadhana".
+  const systemInstruction = `You are a master spiritual translator for a Hindu sadhana guidance website called "Adya Sadhana" covering Kali Mata, Bhairava, all Ten Dasha Mahavidyas (Kali, Tara, Tripura Sundari/Shodashi, Bhuvaneshwari, Chhinnamasta, Tripura Bhairavi, Dhumavati, Bagalamukhi, Matangi, Kamala), Lord Shiva, Lord Vishnu, and Lord Hanuman sadhanas.
 Translate every entry's "text" faithfully into ${langMeta.name} (${langMeta.nativeName}) using ${langMeta.scriptNote}.
 CRITICAL RULES:
-1. Never mix English words into the translation unless it is a URL like kaliputra.com/sadhana or a numeric token like "01", "108", "0.75x".
-2. Transliterate Sanskrit mantras (e.g. Om Keshavaya Swaha, Om Bhairavaya Namah, Om Kalikayai Namah) and deity names (Maa Adya Maha Kali, Dakshina Kali, Batuka Bhairava, Swarnakarshana Bhairava) cleanly into ${langMeta.scriptNote} with authentic pronunciation.
+1. Never mix English words into the translation unless it is a URL like kaliputra.com/sadhana or exoticindiaart.com or a numeric token like "01", "108", "0.75x".
+2. Transliterate Sanskrit mantras (e.g. Om Keshavaya Swaha, Om Bhairavaya Namah, Om Kalikayai Namah, Om Tarayai Namah, Om Lalitambikayai Namah, Om Bhuvaneshwaryai Namah, Om Chhinnamastayai Namah, Om Tripura Bhairavyai Namah, Om Dhumavatyai Namah, Om Bagalamukhyai Namah, Om Matangyai Namah, Om Kamalatmikayai Namah, Om Namah Shivaya, Om Namo Bhagavate Vasudevaya, Om Ham Hanumate Namah) and deity names cleanly into ${langMeta.scriptNote} with authentic pronunciation.
 3. Preserve all curly-brace placeholders like {day}, {total}, {count}, {percent}, {malas}, {min}, {done}, {days}, {mantras}, {current}, {order} verbatim without translating the variable name inside braces.
 4. Keep grammar natural, respectful, warm, and accessible for beginners—never stiff or literal.
 5. Return ONLY a JSON object with an "items" array matching every input index "i" and its translated string "t".`;
@@ -288,8 +288,8 @@ async function startServer() {
       }
 
       const inputMap = rawEntries as Record<string, unknown>;
-      // Allow up to 260 entries so the entire UI dictionary or track translates in ONE call
-      const keys = Object.keys(inputMap).slice(0, 260);
+      // Allow up to 320 entries so the entire UI dictionary + all track cards translate in ONE call
+      const keys = Object.keys(inputMap).slice(0, 320);
 
       if (langKey === "en") {
         const result: Record<string, string> = {};

@@ -22,8 +22,14 @@ import {
   BATUKA_BHAIRAVA_IMAGE,
   BHADRA_KALI_IMAGE,
   DAKSHINA_KALI_IMAGE,
+  DASHA_MAHAVIDYA_IMAGE,
+  EXOTIC_INDIA_MAHAVIDYA_URL,
   HERO_IMAGE,
   KALIPUTRA_URL,
+  LORD_HANUMAN_IMAGE,
+  LORD_SHIVA_IMAGE,
+  LORD_VISHNU_IMAGE,
+  MAHAVIDYA_INDIVIDUAL_TRACKS,
   SADHANA_TRACKS,
   SWARNAKARSHANA_IMAGE,
   getSadhanaById,
@@ -56,6 +62,17 @@ const CATEGORIES: SadhanaCategory[] = [
   "Foundation",
   "Bhairava Path",
   "Kali Upasana",
+  "Dasha Mahavidya",
+  "Shiva, Vishnu & Hanuman",
+];
+
+const FEATURED_TRACK_IDS = [
+  "nitya-sadhana",
+  "dasha-mahavidya",
+  "lord-shiva",
+  "lord-vishnu",
+  "lord-hanuman",
+  "dakshina-kali",
 ];
 
 export default function App() {
@@ -114,7 +131,11 @@ export default function App() {
         ? t("catFoundation")
         : cat === "Bhairava Path"
           ? t("catBhairava")
-          : t("catKali");
+          : cat === "Dasha Mahavidya"
+            ? t("catMahavidya")
+            : cat === "Shiva, Vishnu & Hanuman"
+              ? t("catDeities")
+              : t("catKali");
 
   const levelLabel = (lvl: SadhanaTrack["level"]) =>
     lvl === "Beginner"
@@ -525,11 +546,11 @@ export default function App() {
                       subtitle: t("heroKicker"),
                     })
                   }
-                  aria-label="Open full-screen darshan"
+                  aria-label={t("fullDarshan")}
                   className="absolute top-5 right-5 z-10 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-sanctum/70 hover:bg-sanctum/90 border border-white/15 hover:border-brass/60 text-ivory text-xs font-medium backdrop-blur-sm transition-colors cursor-pointer"
                 >
                   <Maximize2 className="w-3.5 h-3.5 text-brass" />
-                  <span>Full Darshan</span>
+                  <span>{t("fullDarshan")}</span>
                 </button>
 
                 <div className="relative max-w-[1240px] w-full mx-auto px-5 sm:px-8 py-14 sm:py-18">
@@ -723,7 +744,7 @@ export default function App() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-                {SADHANA_TRACKS.slice(0, 3).map((rawTrack) => {
+                {FEATURED_TRACK_IDS.map((id) => getSadhanaById(id)).map((rawTrack) => {
                   const track = getLocalizedTrack(rawTrack);
                   const tp = state.tracks[rawTrack.id];
                   const tStats = computeTrackStats(tp);
@@ -839,13 +860,13 @@ export default function App() {
             <section className="max-w-[1240px] mx-auto px-5 sm:px-8 py-20 border-b border-sanctum-border">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
                 <div className="space-y-2">
-                  <p className="text-xs text-sandalwood">Sacred Darshan</p>
+                  <p className="text-xs text-sandalwood">{t("galleryKicker")}</p>
                   <h2 className="font-display text-4xl sm:text-5xl text-ivory leading-tight">
-                    Sanctum Portraits for Meditation
+                    {t("galleryTitle")}
                   </h2>
                 </div>
                 <p className="text-xs text-ash max-w-xs leading-relaxed">
-                  Select any deity portrait to open an unobstructed full-screen darshan view during japa or contemplation.
+                  {t("galleryDesc")}
                 </p>
               </div>
 
@@ -870,6 +891,26 @@ export default function App() {
                     src: BHADRA_KALI_IMAGE,
                     fallbackTitle: "Maa Bhadra Kali",
                     fallbackSub: "Kali Upasana",
+                  },
+                  {
+                    src: DASHA_MAHAVIDYA_IMAGE,
+                    fallbackTitle: "Dasha Mahavidya",
+                    fallbackSub: "Dasha Mahavidya",
+                  },
+                  {
+                    src: LORD_VISHNU_IMAGE,
+                    fallbackTitle: "Lord Vishnu",
+                    fallbackSub: "Shiva, Vishnu & Hanuman",
+                  },
+                  {
+                    src: LORD_SHIVA_IMAGE,
+                    fallbackTitle: "Lord Shiva",
+                    fallbackSub: "Shiva, Vishnu & Hanuman",
+                  },
+                  {
+                    src: LORD_HANUMAN_IMAGE,
+                    fallbackTitle: "Lord Hanuman",
+                    fallbackSub: "Shiva, Vishnu & Hanuman",
                   },
                 ].map((portrait) => {
                   const matchedTrack = SADHANA_TRACKS.find(
@@ -917,6 +958,127 @@ export default function App() {
                     </button>
                   );
                 })}
+              </div>
+            </section>
+
+            {/* The Ten Dasha Mahavidyas (Exotic India Art & Todala Tantra Order) */}
+            <section className="max-w-[1240px] mx-auto px-5 sm:px-8 py-20 border-b border-sanctum-border">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div className="space-y-3 max-w-2xl">
+                  <p className="text-xs text-sandalwood">
+                    {t("tenMahavidyasKicker")}
+                  </p>
+                  <div className="flex items-start gap-3">
+                    <h2 className="font-display text-4xl sm:text-5xl text-ivory leading-tight flex-1">
+                      {t("tenMahavidyasTitle")}
+                    </h2>
+                    <SpeakButton
+                      id="ten-mahavidyas-heading"
+                      label={t("tenMahavidyasTitle")}
+                      text={`${t("tenMahavidyasTitle")}. ${t("tenMahavidyasDesc")}`}
+                      size="md"
+                      className="mt-1"
+                    />
+                  </div>
+                  <p className="text-sm text-sandalwood leading-relaxed">
+                    <HighlightableText
+                      id="ten-mahavidyas-heading"
+                      text={t("tenMahavidyasDesc")}
+                    />
+                  </p>
+                </div>
+
+                <a
+                  href={EXOTIC_INDIA_MAHAVIDYA_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs text-brass hover:underline whitespace-nowrap shrink-0"
+                >
+                  <span>{t("tenMahavidyasRef")}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                {[getSadhanaById("dakshina-kali"), ...MAHAVIDYA_INDIVIDUAL_TRACKS].map(
+                  (rawTrack, idx) => {
+                    const track = getLocalizedTrack(rawTrack);
+                    const displayTitle =
+                      idx === 0 ? `1. ${track.title}` : track.title;
+                    return (
+                      <article
+                        key={rawTrack.id}
+                        className="group flex flex-col"
+                      >
+                        <div className="relative aspect-[3/4] rounded-xl overflow-hidden bg-sanctum-elevated border border-sanctum-border mb-3.5">
+                          <button
+                            type="button"
+                            onClick={() => setDetailTrack(rawTrack)}
+                            className="absolute inset-0 w-full h-full cursor-pointer text-left"
+                          >
+                            <SacredImage
+                              src={rawTrack.imagePath}
+                              alt={displayTitle}
+                              fallbackTitle={displayTitle}
+                              className="w-full h-full object-cover object-[center_18%] group-hover:scale-[1.03] transition-transform duration-500"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setDarshanTarget({
+                                src: rawTrack.imagePath,
+                                title: displayTitle,
+                                subtitle: track.subtitle,
+                              })
+                            }
+                            aria-label={`Enlarge ${displayTitle}`}
+                            className="absolute top-2.5 right-2.5 z-10 p-1.5 rounded-lg bg-sanctum/70 hover:bg-sanctum/90 border border-white/15 hover:border-brass/60 text-ivory backdrop-blur-sm transition-colors cursor-pointer"
+                          >
+                            <Maximize2 className="w-3.5 h-3.5 text-brass" />
+                          </button>
+                        </div>
+
+                        <div className="flex items-start justify-between gap-2">
+                          <h3 className="font-display text-xl text-ivory leading-snug">
+                            {displayTitle}
+                          </h3>
+                          <SpeakButton
+                            id={`mv-card-${rawTrack.id}`}
+                            label={displayTitle}
+                            text={`${displayTitle}. ${track.subtitle}`}
+                            className="mt-0.5 shrink-0"
+                          />
+                        </div>
+                        <p className="text-xs text-sandalwood mt-1.5 leading-relaxed line-clamp-3 flex-1">
+                          <HighlightableText
+                            id={`mv-card-${rawTrack.id}`}
+                            text={track.subtitle}
+                          />
+                        </p>
+
+                        <div className="flex items-center justify-between gap-2 pt-3.5 mt-auto border-t border-sanctum-border/60">
+                          <button
+                            type="button"
+                            onClick={() => handleStartPractice(rawTrack.id)}
+                            className="text-xs font-medium text-ivory hover:text-brass inline-flex items-center gap-1 transition-colors cursor-pointer"
+                          >
+                            <span>{t("startPractice")}</span>
+                            <ArrowRight className="w-3 h-3" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setDetailTrack(rawTrack)}
+                            className="text-[11px] text-sandalwood hover:text-ivory transition-colors cursor-pointer"
+                          >
+                            {t("viewSteps")}
+                          </button>
+                        </div>
+                      </article>
+                    );
+                  },
+                )}
               </div>
             </section>
 

@@ -51,7 +51,11 @@ export function SadhanaDetailModal({
       ? t("catFoundation")
       : track.category === "Bhairava Path"
         ? t("catBhairava")
-        : t("catKali");
+        : track.category === "Dasha Mahavidya"
+          ? t("catMahavidya")
+          : track.category === "Shiva, Vishnu & Hanuman"
+            ? t("catDeities")
+            : t("catKali");
 
   const levelLabel =
     track.level === "Beginner"

@@ -59,7 +59,7 @@ export const EN_UI_DICTIONARY = {
   heroPrimaryCta: "Begin Daily Nitya Sadhana",
   heroSecondaryCta: "Explore All Sadhana Types",
   metricPaths: "{count} Sadhana Paths",
-  metricPathsSub: "Nitya, Bhairava & Kali tracks",
+  metricPathsSub: "Kali, Mahavidya, Shiva, Vishnu & Hanuman",
   metricDays: "7 to 330 Days",
   metricDaysSub: "Customizable daily cycles",
   metricVoice: "AI Voice Narration",
@@ -100,16 +100,32 @@ export const EN_UI_DICTIONARY = {
   minUnit: "min",
   stepsUnit: "steps",
   daysCompletedCount: "{done} / {total} days completed",
-  pathsKicker: "KaliPutra Mission Reference · 6 Structured Tracks",
+  pathsKicker: "Guided Sadhana Library · 19 Structured Tracks",
   pathsTitle: "Sadhana & Upasana Paths",
   pathsDesc:
-    "Select a foundational daily practice, a Bhairava anchor track, or a dedicated Kali Upasana cycle. Each includes voice-guided steps tailored to your chosen number of days.",
+    "Select a foundational daily practice, a Bhairava anchor, Kali or all Ten Dasha Mahavidya sadhanas, or devotional practices of Lord Shiva, Lord Vishnu, and Lord Hanuman. Every track includes step-by-step voice guidance in your selected language.",
 
   // Categories
   catAll: "All",
   catFoundation: "Foundation",
   catBhairava: "Bhairava Path",
   catKali: "Kali Upasana",
+  catMahavidya: "Dasha Mahavidya",
+  catDeities: "Shiva · Vishnu · Hanuman",
+
+  // Sacred Darshan Gallery
+  galleryKicker: "Sacred Darshan",
+  galleryTitle: "Sanctum Portraits for Meditation",
+  galleryDesc:
+    "Select any deity portrait to open an unobstructed full-screen darshan view during japa or contemplation.",
+  fullDarshan: "Full Darshan",
+
+  // Ten Mahavidyas Showcase
+  tenMahavidyasKicker: "Exotic India Art & Todala Tantra Order",
+  tenMahavidyasTitle: "The Ten Dasha Mahavidyas",
+  tenMahavidyasDesc:
+    "When Sati manifested across the ten directions around Lord Shiva at Daksha's yajna, she revealed the ten supreme wisdom forms of the Divine Mother—spanning transformation, stillness, speech, and abundance. Select any Mahavidya below for her realistic sanctum portrait and beginner-safe step-by-step sadhana.",
+  tenMahavidyasRef: "Reference: Exotic India Art — The Ten Mahavidyas",
 
   // Levels
   lvlBeginner: "Beginner",

@@ -1,0 +1,6 @@
+{
+  "name": "Adya Sadhana",
+  "description": "Guided Kali Mata and Bhairava sadhana companion with realistic sacred imagery, beginner step-by-step voice instructions, and day-based progress tracking inspired by the KaliPutra Mission framework.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
